@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management - Task & Project Management</title>
+    <link rel="stylesheet" href="task_style.css">
+    <script src="task.js" defer></script>
+</head>
+<body>
+
+<!--<header>
+    <h1>Employee Management System</h1>
+    <p>Tasks, Projects & Daily Reports</p>
+</header>-->
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <!--<h2>Member 4</h2>-->
+        <button type="button" class="nav-btn active" data-page="dashboard">Dashboard</button>
+        <button type="button" class="nav-btn" data-page="projects">Create Project</button>
+        <button type="button" class="nav-btn" data-page="assignment">Assign Task</button>
+        <button type="button" class="nav-btn" data-page="status">Task Status</button>
+        <button type="button" class="nav-btn" data-page="dailyReport">Daily Reports</button>
+        <button type="button" class="nav-btn" data-page="history">Reports History</button>
+    </aside>
+
+    <main class="content">
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active">
+            <h2>Dashboard</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Projects</h3>
+                    <p id="totalProjects">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Tasks</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed Tasks</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Creation -->
+        <section id="projects" class="page">
+            <h2>Create Project</h2>
+
+            <form id="projectForm" class="form">
+                <label>Project Name</label>
+                <input type="text" id="projectName" required placeholder="Enter project name">
+
+                <label>Description</label>
+                <textarea id="projectDescription" required placeholder="Enter project description"></textarea>
+
+                <label>Project Manager</label>
+                <input type="text" id="projectManager" required placeholder="Enter manager name">
+
+                <label>Start Date</label>
+                <input type="date" id="projectStart" required>
+
+                <label>End Date</label>
+                <input type="date" id="projectEnd" required>
+
+                <button type="submit">Create Project</button>
+                <p id="projectMessage" class="message"></p>
+            </form>
+
+            <h2>Project Details</h2>
+            <div id="projectList" class="project-list"></div>
+        </section>
+
+        <!-- Task Assignment -->
+        <section id="assignment" class="page">
+            <h2>Task Assignment</h2>
+
+            <form id="taskForm" class="form">
+                <label>Task Title</label>
+                <input type="text" id="taskTitle" required placeholder="Enter task title">
+
+                <label>Description</label>
+                <textarea id="taskDescription" required placeholder="Enter task description"></textarea>
+
+                <label>Assign Employee</label>
+                <select id="employee" required>
+                    <option value="">Select Employee</option>
+                    <option value="EMP001|Rahul">EMP001 - Rahul</option>
+                    <option value="EMP002|Priya">EMP002 - Priya</option>
+                    <option value="EMP003|Arun">EMP003 - Arun</option>
+                    <option value="EMP004|Sneha">EMP004 - Sneha</option>
+                    <option value="EMP005|Kiran">EMP005 - Kiran</option>
+                </select>
+
+                <label>Select Project</label>
+                <select id="taskProject" required>
+                    <option value="">Create a project first</option>
+                </select>
+
+                <label>Start Date</label>
+                <input type="date" id="startDate" required>
+
+                <label>Due Date</label>
+                <input type="date" id="dueDate" required>
+
+                <button type="submit">Assign Task</button>
+                <p id="taskMessage" class="message"></p>
+            </form>
+        </section>
+
+        <!-- Task Status -->
+        <section id="status" class="page">
+            <h2>Task Status</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task ID</th>
+                            <th>Task</th>
+                            <th>Employee</th>
+                            <th>Project</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taskStatusList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Daily Report -->
+        <section id="dailyReport" class="page">
+            <h2>Daily Work Report</h2>
+
+            <form id="reportForm" class="form">
+                <label>Employee</label>
+                <select id="reportEmployee" required>
+                    <option value="">Select Employee</option>
+                    <option value="EMP001|Rahul">EMP001 - Rahul</option>
+                    <option value="EMP002|Priya">EMP002 - Priya</option>
+                    <option value="EMP003|Arun">EMP003 - Arun</option>
+                    <option value="EMP004|Sneha">EMP004 - Sneha</option>
+                    <option value="EMP005|Kiran">EMP005 - Kiran</option>
+                </select>
+
+                <label>Project</label>
+                <select id="reportProject" required>
+                    <option value="">Select Project</option>
+                </select>
+
+                <label>Report Date</label>
+                <input type="date" id="reportDate" required>
+
+                <label>Work Description</label>
+                <textarea id="workDescription" required placeholder="Describe today's work"></textarea>
+
+                <label>Hours Worked</label>
+                <input type="number" id="hoursWorked" min="0.5" max="24" step="0.5" required>
+
+                <button type="submit">Submit Report</button>
+                <p id="reportMessage" class="message"></p>
+            </form>
+        </section>
+
+        <!-- Reports History -->
+        <section id="history" class="page">
+            <h2>Reports History</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Employee</th>
+                            <th>Project</th>
+                            <th>Date</th>
+                            <th>Work Description</th>
+                            <th>Hours</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportHistory"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

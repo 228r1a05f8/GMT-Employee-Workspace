@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMT Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">GMT Dashboard</div>
+
+        <nav id="navigation">
+
+            <a href="#dashboard" class="nav-link active">🏠 Dashboard</a>
+            <a href="#meetings" class="nav-link">📅 Meetings</a>
+            <a href="#announcements" class="nav-link">📢 Announcements</a>
+            <a href="#notifications" class="nav-link">🔔 Notifications</a>
+            <a href="#attendance" class="nav-link">📋 Attendance</a>
+            <a href="#leave" class="nav-link">🌴 Leave Management</a>
+            <a href="#create-project" class="nav-link">📁 Create Project</a>
+            <a href="#assign-work" class="nav-link">📝 Assign Work</a>
+            <a href="#task-status" class="nav-link">📊 Task Status</a>
+            <a href="#daily-reports" class="nav-link">📄 Daily Reports</a>
+            <a href="#report-history" class="nav-link">📚 Report History</a>
+            <a href="#settings" class="nav-link">⚙ Settings</a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+
+            <button id="menuBtn" class="menu-btn">☰</button>
+
+            <h2 id="pageTitle">Dashboard</h2>
+
+            <div class="profile">
+                <a href="#notifications">🔔</a>
+                <span>Admin</span>
+                <div class="avatar">A</div>
+            </div>
+
+        </header>
+
+        <!-- DYNAMIC PAGE CONTENT -->
+        <section id="app" class="content"></section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

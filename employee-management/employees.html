@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employees</title>
+  <link rel="stylesheet" href="css/employees.css">
+</head>
+<body>
+  <div class="emp-page">
+
+    <div class="emp-header">
+      <h2>Employees (<span id="count">0</span>)</h2>
+      <a href="employee-form.html" class="btn btn-primary">+ Add Employee</a>
+    </div>
+
+    <div class="emp-filters">
+      <input type="text" id="search" placeholder="Search by name or email...">
+
+      <select id="deptFilter">
+        <option value="All">All Departments</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="All">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+    <table class="emp-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="empBody">
+        <!-- rows are added by JavaScript -->
+      </tbody>
+    </table>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>

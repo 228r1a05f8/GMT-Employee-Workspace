@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMT Employee Workspace</title>
+    <link rel="stylesheet" href="meet_style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>GMT Employee Workspace</h2>
+
+    <button class="header-notification"
+            onclick="showSection('notifications', this)">
+        🔔 Notifications
+        <span id="unreadCount" class="notification-count">0</span>
+    </button>
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h3>Menu</h3>
+
+        <button class="nav-btn active"
+                onclick="showSection('meetings', this)">
+            📅 Meetings
+        </button>
+
+        <button class="nav-btn"
+                onclick="showSection('announcements', this)">
+            📢 Announcements
+        </button>
+
+        <button class="nav-btn notification-menu"
+                onclick="showSection('notifications', this)">
+            <span>🔔 Notifications</span>
+            <span id="menuUnreadCount" class="menu-badge">0</span>
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- MEETINGS SECTION -->
+        <section id="meetings" class="content-section">
+
+            <h2>Meetings Management</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalMeetings">0</h3>
+                    <p>Total Meetings</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="upcomingMeetings">0</h3>
+                    <p>Upcoming Meetings</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="completedMeetings">0</h3>
+                    <p>Completed Meetings</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 id="meetingFormTitle">Schedule New Meeting</h3>
+
+                <form id="meetingForm">
+
+                    <input type="hidden" id="meetingId">
+
+                    <div class="form-group">
+                        <label>Meeting Title</label>
+                        <input type="text" id="meetingTitle"
+                               placeholder="Enter meeting title" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="meetingDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" id="meetingTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Meeting Type</label>
+                        <select id="meetingType" required>
+                            <option value="Online">Online</option>
+                            <option value="Offline">Offline</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="onlineField">
+                        <label>Meeting Link</label>
+                        <input type="url" id="meetingLink"
+                               placeholder="https://meet.google.com/...">
+                    </div>
+
+                    <div class="form-group hidden" id="offlineField">
+                        <label>Meeting Venue</label>
+                        <input type="text" id="meetingVenue"
+                               placeholder="Enter meeting venue">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="meetingDescription"
+                                  placeholder="Enter meeting details"></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn"
+                            id="meetingSubmitBtn">
+                        Schedule Meeting
+                    </button>
+
+                    <button type="button" class="secondary-btn hidden"
+                            id="cancelEditBtn"
+                            onclick="resetMeetingForm()">
+                        Cancel Edit
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="section-heading">
+                    <h3>Meeting Schedule</h3>
+                    <input type="text" id="meetingSearch"
+                           placeholder="Search meetings...">
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Meeting</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Location / Link</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="meetingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS SECTION -->
+        <section id="announcements" class="content-section hidden">
+
+            <h2>Announcements Management</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalAnnouncements">0</h3>
+                    <p>Total Announcements</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Publish New Announcement</h3>
+
+                <form id="announcementForm">
+
+                    <div class="form-group">
+                        <label>Announcement Title</label>
+                        <input type="text" id="announcementTitle"
+                               placeholder="Enter announcement title"
+                               required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="announcementCategory" required>
+                                <option value="General">General</option>
+                                <option value="Important">Important</option>
+                                <option value="Event">Event</option>
+                                <option value="Holiday">Holiday</option>
+                                <option value="Policy Update">Policy Update</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="announcementDate" required>
+                        </div>
+                    </div>
+
+                    <!-- TIME FIELD: Hidden automatically for Holiday -->
+                    <div class="form-group" id="announcementTimeField">
+                        <label>Time</label>
+                        <input type="time" id="announcementTime">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="announcementDescription"
+                                  placeholder="Enter announcement details"
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Publish Announcement
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="section-heading">
+                    <h3>All Announcements</h3>
+                    <input type="text" id="announcementSearch"
+                           placeholder="Search announcements...">
+                </div>
+
+                <div id="announcementList"></div>
+            </div>
+
+        </section>
+
+        <!-- NOTIFICATIONS SECTION -->
+        <section id="notifications" class="content-section hidden">
+
+            <h2>Notifications</h2>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalNotifications">0</h3>
+                    <p>Total Notifications</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="unreadNotifications">0</h3>
+                    <p>Unread Notifications</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-heading">
+                    <h3>Recent Notifications</h3>
+
+                    <button class="secondary-btn"
+                            onclick="markAllAsRead()">
+                        Mark All as Read
+                    </button>
+                </div>
+
+                <div id="notificationList"></div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="meet_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendance & Leave Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Attendance &amp; Leave Management</h1>
+    <nav id="nav">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="checkin">Check In/Out</button>
+      <button data-tab="history">History</button>
+      <button data-tab="apply">Apply Leave</button>
+      <button data-tab="approvals">Approvals</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Attendance Dashboard -->
+    <section id="dashboard" class="tab active">
+      <div class="cards">
+        <div class="card"><span>Present</span><strong id="statPresent">0</strong></div>
+        <div class="card"><span>Late</span><strong id="statLate">0</strong></div>
+        <div class="card"><span>Leave Days Used</span><strong id="statLeave">0</strong></div>
+        <div class="card"><span>Pending Requests</span><strong id="statPending">0</strong></div>
+      </div>
+      <div class="panel">
+        <h2>Today</h2>
+        <p id="todayStatus">Not checked in yet.</p>
+      </div>
+    </section>
+
+    <!-- 2. Check-in / Check-out -->
+    <section id="checkin" class="tab">
+      <div class="panel center">
+        <div id="clock" class="clock">--:--:--</div>
+        <div id="date" class="muted"></div>
+        <div class="btn-row">
+          <button id="btnIn" class="btn green">Check In</button>
+          <button id="btnOut" class="btn red">Check Out</button>
+        </div>
+        <p id="checkMsg" class="muted"></p>
+      </div>
+    </section>
+
+    <!-- 3. Attendance History -->
+    <section id="history" class="tab">
+      <div class="panel">
+        <h2>Attendance History</h2>
+        <table>
+          <thead><tr><th>Date</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Apply for Leave -->
+    <section id="apply" class="tab">
+      <div class="panel">
+        <h2>Apply for Leave</h2>
+        <form id="leaveForm">
+          <label>Leave Type
+            <select id="leaveType" required>
+              <option value="">Select</option>
+              <option>Sick Leave</option>
+              <option>Casual Leave</option>
+              <option>Annual Leave</option>
+            </select>
+          </label>
+          <div class="row">
+            <label>From <input type="date" id="fromDate" required></label>
+            <label>To <input type="date" id="toDate" required></label>
+          </div>
+          <label>Reason <textarea id="reason" rows="3" required></textarea></label>
+          <button type="submit" class="btn blue">Submit Request</button>
+          <p id="leaveMsg" class="muted"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. Approve / Reject (demo) -->
+    <section id="approvals" class="tab">
+      <div class="panel">
+        <h2>Leave Requests (Demo)</h2>
+        <table>
+          <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="leaveBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
